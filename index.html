@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سیستم ژئواسپیشال شهری سه‌بعدی - پرزنتیشن پروژه</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { overflow-x: hidden; }
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .glass { background: rgba(15,23,42,0.7); backdrop-filter: blur(18px); }
+    .nav-blur { box-shadow: 0 12px 30px rgba(0,0,0,0.6); }
+    canvas.webgl-hero { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans">
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 glass border-b border-slate-800/60 nav-blur">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs">
+          3D
+        </div>
+        <div>
+          <p class="text-sm font-semibold">سیستم ژئواسپیشال شهری سه‌بعدی پیشرفته</p>
+          <p class="text-[11px] text-slate-400">پیشنهاد فنی پروژه 16 km² (نسخه 1.1)</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-xs text-slate-300">
+        <a href="#intro" class="hover:text-cyan-400 transition">معرفی</a>
+        <a href="#architecture" class="hover:text-cyan-400 transition">معماری</a>
+        <a href="#methodology" class="hover:text-cyan-400 transition">روش اجرا</a>
+        <a href="#timeline" class="hover:text-cyan-400 transition">زمان‌بندی</a>
+        <a href="#cost" class="hover:text-cyan-400 transition">هزینه</a>
+        <a href="#risk" class="hover:text-cyan-400 transition">ریسک‌ها</a>
+        <a href="#equipment" class="hover:text-cyan-400 transition">تجهیزات</a>
+        <a href="#video" class="hover:text-cyan-400 transition">ویدیو</a>
+        <a href="#references" class="hover:text-cان400 transition">مراجع</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="intro" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -left-32 top-10 w-80 h-80 bg-cyan-500/20 rounded-full blur-3xl"></div>
+      <div class="absolute -right-10 bottom-0 w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_#0f172a_0,_#020617_52%,_#000_100%)] opacity-70"></div>
+    </div>
+    <div class="relative max-w-6xl mx-auto px-4 grid md:grid-cols-[1.1fr,0.9fr] gap-10 items-center fade-up">
+      <div>
+        <p class="text-xs tracking-widest text-cyan-400 mb-3">مستند فنی پروژه / نسخه 1.1</p>
+        <h1 class="text-3xl md:text-4xl font-black leading-relaxed mb-4">
+          سیستم مدل‌سازی سه‌بعدی شهری<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 via-sky-400 to-emerald-400">با داده‌های ژئواسپیشال بسیار دقیق</span>
+        </h1>
+        <p class="text-sm md:text-[15px] text-slate-300 leading-relaxed mb-6">
+          هدف این پروژه تولید یک <strong class="mx-1">Digital Twin</strong> شهری برای محدوده
+          <strong class="mx-1">16 کیلومتر مربع</strong> است؛ با استفاده از پهپاد، LiDAR، فتوگرامتری و زیرساخت ابری،
+          به‌گونه‌ای که برای برنامه‌ریزی شهری، AR، مدیریت بحران و تصمیم‌سازی مدیریتی قابل اتکا باشد.
+        </p>
+        <div class="grid grid-cols-3 gap-3 text-xs mb-7">
+          <div class="border border-slate-700/60 rounded-2xl px-3 py-3 bg-slate-900/60">
+            <p class="text-[11px] text-slate-400 mb-1">دقت افقی هدف</p>
+            <p class="font-bold text-sm">± 15–20 cm</p>
+          </div>
+          <div class="border border-slate-700/60 rounded-2xl px-3 py-3 bg-slate-900/60">
+            <p class="text-[11px] text-slate-400 mb-1">دقت عمودی هدف</p>
+            <p class="font-bold text-sm">± 20–30 cm</p>
+          </div>
+          <div class="border border-slate-700/60 rounded-2xl px-3 py-3 bg-slate-900/60">
+            <p class="text-[11px] text-slate-400 mb-1">مدت اجرا</p>
+            <p class="font-bold text-sm">9–12 ماه</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs">
+          <a href="#overview" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-cyan-500 to-emerald-400 text-slate-950 font-semibold shadow-lg shadow-cyan-500/30">
+            مشاهده خلاصه مدیریتی
+            <span class="text-[10px]">↓</span>
+          </a>
+          <a href="#outputs" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-600/70 text-slate-200 hover:border-cyan-400/70 hover:text-cyan-300 transition">
+            خروجی‌های اصلی پروژه
+          </a>
+        </div>
+      </div>
+      <div class="relative h-64 md:h-80">
+        <div class="absolute -inset-6 bg-gradient-to-bl from-cyan-500/20 via-sky-500/10 to-emerald-500/20 blur-3xl"></div>
+        <div class="relative rounded-3xl border border-slate-700/70 bg-slate-900/80 p-3 shadow-2xl shadow-black/70 h-full flex flex-col">
+          <div class="flex items-center justify-between mb-2 text-[11px] text-slate-400">
+            <span>نمای سه‌بعدی مفهومی شهر</span>
+            <span class="px-2 py-0.5 rounded-full bg-slate-800/80 text-[10px] text-cyan-300">Three.js WebGL</span>
+          </div>
+          <div class="flex-1 rounded-2xl overflow-hidden bg-slate-950/90 border border-slate-800/80">
+            <!-- کانواس three.js -->
+            <canvas id="hero-scene" class="webgl-hero"></canvas>
+          </div>
+          <p class="mt-2 text-[11px] text-slate-400">
+            مدل مفهومی کره/شهر سه‌بعدی برای نمایش پویایی و مقیاس پروژه. در نسخه نهایی می‌توان این بخش را با مدل واقعی جایگزین کرد.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview / Stakeholders / Outputs -->
+  <section id="overview" class="py-16 border-t border-slate-800/70 bg-slate-950/90">
+    <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-[1.1fr,0.9fr] gap-10">
+      <div class="fade-up">
+        <h2 class="text-xl md:text-2xl font-bold mb-3">خلاصه مدیریتی پروژه</h2>
+        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+          این پروژه بر پایه استانداردهای بین‌المللی <strong>ASPRS</strong>، <strong>ISPRS</strong> و <strong>OGC</strong>
+          طراحی شده و تمام چرخه از برنامه‌ریزی و جمع‌آوری داده تا پردازش، توسعه نرم‌افزار و تحویل را پوشش می‌دهد.
+          خروجی نهایی، یک زیرساخت <span class="text-cyan-300 font-semibold">Digital Twin شهری</span> است که امکان
+          به‌روزرسانی دوره‌ای و توسعه پروژه‌های بعدی را فراهم می‌کند.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 text-xs">
+          <div class="border border-slate-700 rounded-2xl p-4 bg-slate-900/70 flex flex-col gap-2">
+            <p class="text-[11px] text-slate-400">اهداف کلیدی</p>
+            <ul class="space-y-1 list-disc pr-4 marker:text-cyan-400">
+              <li>تولید مدل سه‌بعدی شهری با دقت نقشه‌برداری مهندسی</li>
+              <li>ایجاد زیرساخت پایدار برای به‌روزرسانی سالانه و توسعه شهر هوشمند</li>
+              <li>آماده‌سازی بستر AR برای عملیات میدانی، مدیریت بحران و گردشگری هوشمند</li>
+            </ul>
+          </div>
+          <div class="border border-slate-700 rounded-2xl p-4 bg-slate-900/70 flex flex-col gap-2">
+            <p class="text-[11px] text-slate-400">ارزش برای کارفرما</p>
+            <ul class="space-y-1 list-disc pr-4 marker:text-emerald-400">
+              <li>تصمیم‌گیری آگاهانه در پروژه‌های عمرانی و توسعه شهری</li>
+              <li>پشتیبانی تحلیل سناریوهای سیل، زلزله و تخلیه اضطراری</li>
+              <li>ایجاد دارایی داده‌ای قابل فروش و قابل استفاده در پروژه‌های آتی (ROI 18–24 ماه)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div id="outputs" class="fade-up">
+        <h3 class="text-sm font-semibold text-slate-200 mb-3">خروجی‌های اصلی پروژه</h3>
+        <div class="grid sm:grid-cols-2 gap-3 text-xs">
+          <div class="border border-slate-700/70 rounded-2xl p-3 bg-slate-900/70 flex flex-col gap-1">
+            <p class="font-semibold">مدل سه‌بعدی Textured</p>
+            <p class="text-slate-400">Mesh سه‌بعدی با بافت واقعی، آماده برای Web و AR (فرمت glTF / FBX / 3D Tiles).</p>
+          </div>
+          <div class="border border-slate-700/70 rounded-2xl p-3 bg-slate-900/70 flex flex-col gap-1">
+            <p class="font-semibold">High-density Point Cloud</p>
+            <p class="text-slate-400">ابر نقاط با تراکم &gt; 100 نقطه در متر مربع (ترکیب LiDAR و فتوگرامتری).</p>
+          </div>
+          <div class="border border-slate-700/70 rounded-2xl p-3 bg-slate-900/70 flex flex-col gap-1">
+            <p class="font-semibold">Orthophoto و مدل ارتفاعی</p>
+            <p class="text-slate-400">ارتوموزاییک، DSM و DTM در فرمت استاندارد GeoTIFF / COG.</p>
+          </div>
+          <div class="border border-slate-700/70 rounded-2xl p-3 bg-slate-900/70 flex flex-col gap-1">
+            <p class="font-semibold">پلتفرم نرم‌افزاری کامل</p>
+            <p class="text-slate-400">اپلیکیشن موبایل AR، WebGIS سه‌بعدی و API برای اتصال به سامانه‌های سازمانی.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section id="architecture" class="py-16 border-t border-slate-800/80 bg-gradient-to-b from-slate-950 via-slate-950/95 to-slate-950">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 fade-up">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold mb-2">معماری سیستم پیشنهادی</h2>
+          <p class="text-sm text-slate-300 max-w-xl">
+            معماری سیستم چهار لایه اصلی دارد؛ از لایه جمع‌آوری داده تا لایه ارائه و نرم‌افزار. طراحی بر اساس CityGML، OGC 3D Tiles
+            و استانداردهای دقت ژئواسپیشال است تا اتصال به سامانه‌های موجود سازمانی بدون محدودیت انجام شود.
+          </p>
+        </div>
+        <div class="text-xs text-slate-400 flex flex-col items-start md:items-end gap-1">
+          <p>سیستم مختصات: WGS84 / UTM + EGM2008 (ارتفاع MSL)</p>
+          <p>استاندارد دقت: ASPRS 2015 / ISO 19157</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-[1.1fr,0.9fr] gap-10 items-start">
+        <div class="fade-up">
+          <div class="relative border border-slate-700 rounded-3xl bg-slate-900/80 p-4 md:p-6 overflow-hidden">
+            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-cyan-500 via-sky-400 to-emerald-400 opacity-60"></div>
+            <div class="space-y-4 text-xs">
+              <div class="flex items-start gap-3">
+                <div class="mt-1 w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/60 flex items-center justify-center text-[11px] text-cyan-200">1</div>
+                <div>
+                  <p class="font-semibold text-slate-100 mb-1">لایه جمع‌آوری داده</p>
+                  <p class="text-slate-300 mb-2">پهپاد DJI Matrice 350 RTK با دوربین P1، LiDAR هوایی L1، LiDAR زمینی، GNSS RTK و دوربین‌های 360 درجه.</p>
+                  <p class="text-[11px] text-slate-400">خروجی: تصاویر هوایی با هم‌پوشانی بالا، ابر نقاط خام، مختصات دقیق GCP، و ویدیو/تصاویر 360° برای بررسی میدانی.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="mt-1 w-6 h-6 rounded-full bg-sky-500/15 border border-sky-400/70 flex items-center justify-center text-[11px] text-sky-200">2</div>
+                <div>
+                  <p class="font-semibold text-slate-100 mb-1">لایه پردازش</p>
+                  <p class="text-slate-300 mb-2">پردازش فتوگرامتری (Metashape / Pix4D / RealityCapture)، پردازش LiDAR (LAStools، CloudCompare) و تصحیح GNSS (RTK/PPK).</p>
+                  <p class="text-[11px] text-slate-400">خروجی: ابر نقاط طبقه‌بندی‌شده، Mesh سه‌بعدی Textured، Orthophoto و مدل‌های DSM/DTM.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="mt-1 w-6 h-6 rounded-full bg-emerald-500/15 border border-emerald-400/70 flex items-center justify-center text-[11px] text-emerald-200">3</div>
+                <div>
+                  <p class="font-semibold text-slate-100 mb-1">لایه داده و ذخیره‌سازی</p>
+                  <p class="text-slate-300 mb-2">پایگاه‌داده PostGIS برای داده‌های矢، ذخیره‌سازی ابری/سرور داخلی برای مدل‌های سنگین، و Tile Server برای انتشار نقشه‌ها و 3D Tiles.</p>
+                  <p class="text-[11px] text-slate-400">خروجی: سرویس‌های استاندارد WMS/WMTS، 3D Tiles، GeoJSON، و APIهای داخلی.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="mt-1 w-6 h-6 rounded-full bg-fuchsia-500/10 border border-fuchsia-400/60 flex items-center justify-center text-[11px] text-fuchsia-200">4</div>
+                <div>
+                  <p class="font-semibold text-slate-100 mb-1">لایه ارائه و کاربرد</p>
+                  <p class="text-slate-300 mb-2">اپلیکیشن موبایل AR (Unity)، WebGIS سه‌بعدی (Cesium، Mapbox، Three.js) و Dashboard مدیریتی برای مدیران.</p>
+                  <p class="text-[11px] text-slate-400">کاربرد: مشاهده سه‌بعدی در مرورگر، سناریوهای تحلیلی، AR در میدان، و اتصال به سامانه‌های سازمانی مانند سامانه املاک، پروژه‌ها و...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up">
+          <h3 class="text-sm font-semibold text-slate-200 mb-3">فرمت‌های اصلی خروجی</h3>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs mb-6">
+            <div class="border border-slate-700 rounded-2xl p-3 bg-slate-900/80">
+              <p class="font-semibold mb-1">Point Cloud</p>
+              <p class="text-slate-400 text-[11px]">LAS / LAZ برای تحلیل، طبقه‌بندی، محاسبه حجم و اندازه‌گیری‌های دقیق.</p>
+            </div>
+            <div class="border border-slate-700 rounded-2xl p-3 bg-slate-900/80">
+              <p class="font-semibold mb-1">3D Mesh</p>
+              <p class="text-slate-400 text-[11px]">OBJ، FBX، glTF با LOD و بهینه‌سازی برای Web، AR و موتورهای بازی.</p>
+            </div>
+            <div class="border border-slate-700 rounded-2xl p-3 bg-slate-900/80">
+              <p class="font-semibold mb-1">Orthophoto</p>
+              <p class="text-slate-400 text-[11px]">GeoTIFF / COG برای استفاده در GIS، تحلیل‌های مهندسی و نقشه‌های پایه.</p>
+            </div>
+            <div class="border border-slate-700 rounded-2xl p-3 bg-slate-900/80">
+              <p class="font-semibold mb-1">3D Tiles</p>
+              <p class="text-slate-400 text-[11px]">مطابق استاندارد OGC 3D Tiles برای نمایش سه‌بعدی شهر در WebGIS و داشبوردها.</p>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold text-slate-200 mb-3">ذی‌نفعان اصلی</h3>
+          <div class="space-y-2 text-[11px]">
+            <div class="flex items-center justify-between border border-slate-700 rounded-2xl px-3 py-2 bg-slate-900/80">
+              <span class="text-slate-200">مدیر پروژه</span>
+              <span class="text-slate-400">مدیریت زمان، بودجه و ارتباط با کارفرما</span>
+            </div>
+            <div class="flex items-center justify-between border border-slate-700 rounded-2xl px-3 py-2 bg-slate-900/80">
+              <span class="text-slate-200">تیم GIS / LiDAR</span>
+              <span class="text-slate-400">طراحی پرواز، پردازش داده، QC</span>
+            </div>
+            <div class="flex items-center justify-between border border-slate-700 rounded-2xl px-3 py-2 bg-slate-900/80">
+              <span class="text-slate-200">تیم توسعه نرم‌افزار</span>
+              <span class="text-slate-400">Backend، WebGIS، اپ AR</span>
+            </div>
+            <div class="flex items-center justify-between border border-slate-700 rounded-2xl px-3 py-2 bg-slate-900/80">
+              <span class="text-slate-200">تیم میدانی</span>
+              <span class="text-slate-400">پرواز، GCP، پشتیبانی میدانی</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Methodology -->
+  <section id="methodology" class="py-16 border-t border-slate-800/80 bg-slate-950/95">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 fade-up">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold mb-2">روش‌شناسی جمع‌آوری و پردازش داده</h2>
+          <p class="text-sm text-slate-300 max-w-xl">
+            گردش کار پروژه به‌گونه‌ای طراحی شده که دقت نهایی کنترل شود، ریسک فنی کاهش یابد و کارفرما بتواند در هر مرحله
+            وضعیت پیشرفت را مشاهده و تایید کند.
+          </p>
+        </div>
+        <div class="text-xs text-slate-400">
+          مبتنی بر منابع: Colomina & Molina 2014، Nex & Remondino 2014، Vosselman & Maas 2010، ASPRS 2015
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-[1.2fr,0.8fr] gap-10 items-start">
+        <div class="fade-up">
+          <ol class="space-y-4 text-xs">
+            <li class="border border-slate-700 rounded-2xl p-4 bg-slate-900/80">
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div>
+                  <p class="font-semibold text-slate-100">1. برنامه‌ریزی پرواز و طراحی GSD</p>
+                  <p class="text-[11px] text-slate-400">تعریف محدوده، سناریوهای پروازی، GSD، هم‌پوشانی و محدودیت‌های پروازی.</p>
+                </div>
+                <span class="px-2 py-1 rounded-full text-[10px] bg-slate-800/80 text-cyan-300">GSD ≈ 2.5cm در 100m</span>
+              </div>
+              <p class="text-slate-300">
+                برای پوشش 16 km²، حدود 25–30 پرواز در ارتفاع 80–120 متر با هم‌پوشانی طولی 80–85٪ و عرضی 70–75٪ انجام می‌شود.
+                برنامه‌ریزی با DJI Pilot / Pix4Dcapture / UgCS انجام خواهد شد.
+              </p>
+            </li>
+            <li class="border border-slate-700 rounded-2xl p-4 bg-slate-900/80">
+              <p class="font-semibold text-slate-100 mb-1">2. استقرار و اندازه‌گیری GCP</p>
+              <p class="text-slate-300 mb-2">در هر کیلومتر مربع حداقل 8–12 نقطه کنترل زمینی با RTK GNSS برداشت می‌شود و در کل سطح به‌صورت یکنواخت پخش خواهد شد.</p>
+              <p class="text-[11px] text-slate-400">هدف: تضمین دقت نهایی زیر 20 cm در افق و 30 cm در ارتفاع، مطابق ASPRS.</p>
+            </li>
+            <li class="border border-slate-700 rounded-2xl p-4 bg-slate-900/80">
+              <p class="font-semibold text-slate-100 mb-1">3. جمع‌آوری داده هوایی و زمینی</p>
+              <p class="text-slate-300 mb-2">پرواز پهپاد، اسکن LiDAR هوایی و زمینی، و تصویربرداری 360 درجه از خیابان‌ها و فضاهای کلیدی.</p>
+              <ul class="list-disc pr-4 text-[11px] text-slate-400 space-y-1">
+                <li>پروازهای شبکه‌ای روی محدوده 4×4 km</li>
+                <li>اسکن نماهای پیچیده و فضاهای بسته با LiDAR زمینی</li>
+                <li>ثبت ویدیو/تصاویر 360 برای مرور میدانی در دفتر</li>
+              </ul>
+            </li>
+            <li class="border border-slate-700 rounded-2xl p-4 bg-slate-900/80">
+              <p class="font-semibold text-slate-100 mb-1">4. پردازش داده و تولید مدل سه‌بعدی</p>
+              <p class="text-slate-300 mb-2">پردازش فتوگرامتری (SfM، Bundle Adjustment، Dense Cloud)، پردازش LiDAR، ادغام داده‌ها و تولید مدل سه‌بعدی با LODهای مختلف.</p>
+              <p class="text-[11px] text-slate-400">ابزار: Metashape، Pix4D، RealityCapture، LAStools، CloudCompare، QGIS، Global Mapper.</p>
+            </li>
+            <li class="border border-slate-700 rounded-2xl p-4 bg-slate-900/80">
+              <p class="font-semibold text-slate-100 mb-1">5. آماده‌سازی برای AR / Web و کنترل کیفیت</p>
+              <p class="text-slate-300 mb-2">تبدیل مدل به glTF و 3D Tiles، بهینه‌سازی برای گوشی و وب، و محاسبه RMSE بر اساس GCPها.</p>
+              <p class="text-[11px] text-slate-400">خروجی: گزارش دقت، نواحی پرخطر/کم‌داده، نسخه آزمایشی برای تایید کارفرما.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="fade-up">
+          <h3 class="text-sm font-semibold text-slate-200 mb-3">پارامترهای کلیدی عملیات پروازی</h3>
+          <div class="border border-slate-700 rounded-2xl p-4 bg-slate-900/80 text-xs space-y-2 mb-6">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">ارتفاع پرواز</span>
+              <span class="font-semibold">80–120 m</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">هم‌پوشانی طولی</span>
+              <span class="font-semibold">80–85%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">هم‌پوشانی عرضی</span>
+              <span class="font-semibold">70–75%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">تraکم LiDAR</span>
+              <span class="font-semibold">&gt; 100 نقطه / m²</span>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold text-slate-200 mb-3">خروجی‌های کنترل کیفیت (QC)</h3>
+          <div class="space-y-2 text-[11px]">
+            <div class="border border-slate-700 rounded-2xl px-3 py-2 bg-slate-900/80 flex items-center justify-between">
+              <span class="text-slate-200">گزارش RMSE</span>
+              <span class="text-cyan-300">مقایسه مدل با GCP</span>
+            </div>
+            <div class="border border-slate-700 rounded-2xl px-3 py-2 bg-slate-900/80 flex items-center justify-between">
+              <span class="text-slate-200">چک‌لیست پوشش تصویری</span>
+              <span class="text-cyan-300">شناسایی نواحی کم‌پوشش</span>
+            </div>
+            <div class="border border-slate-700 rounded-2xl px-3 py-2 bg-slate-900/80 flex items-center justify-between">
+              <span class="text-slate-200">نمونه خروجی‌های تستی</span>
+              <span class="text-cyan-300">برای تأیید کارفرما قبل از ادامه</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline / Gantt -->
+  <section id="timeline" class="py-16 border-t border-slate-800/80 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-950/95">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 fade-up">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold mb-2">زمان‌بندی و فازهای اجرا</h2>
+          <p class="text-sm text-slate-300 max-w-xl">
+            زمان‌بندی پروژه برای بازه <strong class="mx-1">9 تا 12 ماه</strong> طراحی شده و شامل 6 فاز اصلی است.
+            با افزایش مدت نسبت به نسخه قبلی، ریسک تأخیر و فشار کاری کاهش یافته و کیفیت خروجی بالاتر می‌رود.
+          </p>
+        </div>
+        <div class="text-xs text-slate-400">
+          زمان کل: حدود 36–48 هفته (با 20–25٪ بافر زمانی)
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-[1.1fr,0.9fr] gap-10 items-start">
+        <div class="fade-up">
+          <div class="relative border border-slate-700 rounded-3xl bg-slate-900/80 p-5 overflow-hidden">
+            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-cyan-500 via-sky-400 to-emerald-400 opacity-70"></div>
+            <ol class="space-y-4 text-xs">
+              <li class="flex gap-4">
+                <div class="w-16 text-[11px] text-slate-400">فاز 1</div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-1">
+                    <p class="font-semibold text-slate-100">تهیه و تدارک (فاز آماده‌سازی)</p>
+                    <span class="text-[11px] text-slate-400">4 هفته</span>
+                  </div>
+                  <p class="text-slate-300">خرید و آماده‌سازی تجهیزات، بررسی سایت، طراحی شبکه GCP و برنامه‌ریزی پرواز.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <div class="w-16 text-[11px] text-slate-400">فاز 2</div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-1">
+                    <p class="font-semibold text-slate-100">جمع‌آوری داده میدانی</p>
+                    <span class="text-[11px] text-slate-400">6–8 هفته</span>
+                  </div>
+                  <p class="text-slate-300">پرواز پهپاد، اسکن LiDAR هوایی و زمینی و تصویربرداری 360 درجه.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <div class="w-16 text-[11px] text-slate-400">فاز 3</div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-1">
+                    <p class="font-semibold text-slate-100">پردازش داده</p>
+                    <span class="text-[11px] text-slate-400">10–12 هفته</span>
+                  </div>
+                  <p class="text-slate-300">پردازش فتوگرامتری، LiDAR، ادغام داده‌ها و تولید مدل‌های ارتفاعی و Mesh سه‌بعدی.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <div class="w-16 text-[11px] text-slate-400">فاز 4</div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-1">
+                    <p class="font-semibold text-slate-100">توسعه نرم‌افزار</p>
+                    <span class="text-[11px] text-slate-400">12–14 هفته</span>
+                  </div>
+                  <p class="text-slate-300">توسعه Backend، WebGIS سه‌بعدی، اپلیکیشن AR و داشبورد مدیریتی (همزمان با انتهای فاز 2 و کل فاز 3).</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <div class="w-16 text-[11px] text-slate-400">فاز 5</div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-1">
+                    <p class="font-semibold text-slate-100">یکپارچه‌سازی و تست</p>
+                    <span class="text-[11px] text-slate-400">4–6 هفته</span>
+                  </div>
+                  <p class="text-slate-300">وارد کردن داده‌ها به پلتفرم، تست عملکردی، تست دقت مکانی و تجربه کاربری، اصلاحات.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <div class="w-16 text-[11px] text-slate-400">فاز 6</div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-1">
+                    <p class="font-semibold text-slate-100">مستندسازی و تحویل</p>
+                    <span class="text-[11px] text-slate-400">2 هفته</span>
+                  </div>
+                  <p class="text-slate-300">تحویل نهایی داده‌ها، نرم‌افزار، مستندات فنی، گزارش‌های مدیریتی و برگزاری جلسه آموزشی.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="fade-up">
+          <h3 class="text-sm font-semibold text-slate-200 mb-3">نمای کلی گانت (9–12 ماه)</h3>
+          <div class="border border-slate-700 rounded-2xl p-4 bg-slate-900/80 text-[11px]">
+            <div class="grid grid-cols-12 gap-1 text-slate-400 mb-2">
+              <span>ماه1</span><span>ماه2</span><span>ماه3</span><span>ماه4</span><span>ماه5</span><span>ماه6</span><span>ماه7</span><span>ماه8</span><span>ماه9</span><span>ماه10</span><span>ماه11</span><span>ماه12</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-24 text-slate-300">تهیه و تدارک</span>
+                <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-cyan-400 rounded-full" style="width: 12%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-24 text-slate-300">جمع‌آوری داده</span>
+                <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-sky-400 rounded-full" style="width: 18%; margin-right: 6%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-24 text-slate-300">پردازش داده</span>
+                <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-400 rounded-full" style="width: 26%; margin-right: 18%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-24 text-slate-300">توسعه نرم‌افزار</span>
+                <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-fuchsia-400 rounded-full" style="width: 32%; margin-right: 20%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-24 text-slate-300">تست و تحویل</span>
+                <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-400 rounded-full" style="width: 16%; margin-right: 70%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 text-xs text-slate-300 border border-slate-700 rounded-2xl p-4 bg-slate-900/80">
+            <p class="font-semibold mb-1">نکات زمان‌بندی</p>
+            <ul class="list-disc pr-4 space-y-1 text-[11px] text-slate-400">
+              <li>افزایش زمان پروژه (نسبت به 6–8 ماه) باعث کاهش ریسک، امکان تکرار پردازش‌ها و ارتقای کیفیت خروجی می‌شود.</li>
+              <li>توسعه نرم‌افزار از میانه فاز جمع‌آوری داده شروع می‌شود تا نسخه‌های آزمایشی سریع‌تر در اختیار کارفرما قرار گیرد.</li>
+              <li>حدود 20–25٪ زمان به‌عنوان بافر برای شرایط جوی، مجوزها و موارد غیرمترقبه در نظر گرفته شده است.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cost -->
+  <section id="cost" class="py-16 border-t border-slate-800/80 bg-slate-950/95">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 fade-up">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold mb-2">برآورد هزینه‌ها و مدل مالی (به‌روز شده)</h2>
+          <p class="text-sm text-slate-300 max-w-xl">
+            با توجه به افزایش مدت پروژه به 9–12 ماه، هزینه‌ها نیز متناسب با افزایش زمان تیم و زیرساخت به‌روزرسانی شده‌اند.
+            اعداد زیر بر اساس سناریوی واقعی اجرای پروژه در مقیاس 16 km² تنظیم شده‌اند.
+          </p>
+        </div>
+        <div class="text-xs text-slate-400">
+          بازه تقریبی کل پروژه: <span class="font-semibold text-slate-200">420,000 – 450,000 دلار</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-[1.1fr,0.9fr] gap-10 items-start">
+        <div class="fade-up">
+          <div class="border border-slate-700 rounded-3xl bg-slate-900/80 p-5 text-xs mb-6">
+            <h3 class="text-sm font-semibold text-slate-200 mb-3">جمع‌بندی سرفصل هزینه‌ها (برآورد جدید)</h3>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300">سخت‌افزار (پهپاد، LiDAR، GNSS، ایستگاه کاری، جانبی)</span>
+                <span class="font-semibold">≈ 80,000 $</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300">نرم‌افزار و لایسنس‌ها (سال اول)</span>
+                <span class="font-semibold">≈ 18,000 $</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300">نیروی انسانی (مدیریت، فنی، توسعه، میدانی)</span>
+                <span class="font-semibold">≈ 275,000 $</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300">عملیات میدانی و مجوزها</span>
+                <span class="font-semibold">≈ 14,000 $</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300">زیرساخت Cloud و میزبانی</span>
+                <span class="font-semibold">≈ 18,000 $</span>
+              </div>
+              <div class="flex items-center justify-between border-t border-slate-700 pt-2 mt-2">
+                <span class="text-slate-300">بافر پیش‌بینی‌نشده (10–12٪)</span>
+                <span class="font-semibold">≈ 40,000 $</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="border border-slate-700 rounded-3xl bg-slate-900/80 p-5 text-xs">
+            <h3 class="text-sm font-semibold text-slate-200 mb-3">هزینه به ازای هر کیلومتر مربع</h3>
+            <p class="text-slate-300 mb-2">
+              برای محدوده 16 km²، هزینه کل پروژه در حدود 435,000 دلار برآورد شده است؛ یعنی حدود
+              <span class="font-semibold text-cyan-300">27,000 دلار برای هر km²</span> در پروژه اول.
+            </p>
+            <p class="text-[11px] text-slate-400 mb-2">
+              در پروژه‌های بعدی، به دلیل عدم نیاز به خرید مجدد تجهیزات و افزایش بهره‌وری تیم، هزینه هر km²
+              می‌تواند به حدود 9,000–13,000 دلار کاهش پیدا کند.
+            </p>
+            <p class="font-semibold text-slate-200 mt-2 mb-1">مدل بازگشت سرمایه (ROI)</p>
+            <ul class="list-disc pr-4 text-[11px] text-slate-400 space-y-1">
+              <li>فروش داده و مدل به سازمان‌های مختلف شهری، عمرانی و زیرساختی.</li>
+              <li>قراردادهای به‌روزرسانی سالانه (20–30٪ مبلغ اولیه) برای نگهداری Digital Twin.</li>
+              <li>ارائه Platform-as-a-Service و API برای استارتاپ‌ها و پروژه‌های هوشمندسازی.</li>
+              <li>بازگشت سرمایه در حدود 18–24 ماه با 3–4 پروژه هم‌سطح.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="fade-up">
+          <h3 class="text-sm font-semibold text-slate-200 mb-3">تقسیم هزینه بر اساس دسته</h3>
+          <div class="border border-slate-700 rounded-2xl p-4 bg-slate-900/80 text-[11px] mb-6">
+            <div class="space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-slate-300">سرمایه‌ای (CAPEX)</span>
+                  <span class="font-semibold">≈ 98,000 $</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-cyan-400 rounded-full" style="width: 23%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-slate-300">عملیاتی (OPEX) + نیروی انسانی</span>
+                  <span class="font-semibold">≈ 297,000 $</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-400 rounded-full" style="width: 69%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-slate-300">بافر ریسک و غیرمترقبه</span>
+                  <span class="font-semibold">≈ 40,000 $</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-400 rounded-full" style="width: 8%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold text-slate-200 mb-3">پیام شفاف برای کارفرما</h3>
+          <div class="border border-slate-700 rounded-2xl p-4 bg-slate-900/80 text-xs">
+            <p class="text-slate-300 mb-2">
+              عدد نهایی پروژه شامل «همه چیز» است: تجهیزات، تیم، پردازش، توسعه نرم‌افزار، مجوزها، زیرساخت و بافر ریسک.
+            </p>
+            <p class="text-[11px] text-slate-400 mb-2">
+              در صورت نیاز به کاهش هزینه اولیه، می‌توان برخی آیتم‌ها (مثل خرید LiDAR زمینی یا سرور داخلی) را به صورت
+              اجاره / Cloud در فاز اول تعریف کرد و در فازهای بعدی به‌صورت سرمایه‌ای (CAPEX) اضافه نمود.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Risk Management -->
+  <section id="risk" class="py-16 border-t border-slate-800/80 bg-gradient-to-b from-slate-950 via-slate-950/95 to-slate-950">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 fade-up">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold mb-2">مدیریت ریسک</h2>
+          <p class="text-sm text-slate-300 max-w-xl">
+            ریسک‌های فنی، عملیاتی و مدیریتی پروژه شناسایی شده و برای هرکدام راهکار کاهش تعریف شده است تا احتمال تأخیر،
+            افت کیفیت یا افزایش ناخواسته هزینه به حداقل برسد.
+          </p>
+        </div>
+        <div class="text-xs text-slate-400">
+          مطابق استانداردهای مدیریت ریسک پروژه و تجربیات پروژه‌های مشابه در حوزه ژئواسپیشال و AR
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 text-xs">
+        <div class="fade-up border border-slate-700 rounded-3xl bg-slate-900/80 p-4">
+          <h3 class="text-sm font-semibold text-slate-200 mb-3">ریسک‌های فنی</h3>
+          <ul class="space-y-2 text-[11px] text-slate-300">
+            <li>
+              <span class="font-semibold text-rose-300">نویز LiDAR و خطای مدل:</span>
+              استفاده از فیلترهای پیشرفته، ادغام LiDAR با فتوگرامتری و انجام چند مرحله QC روی ابر نقاط.
+            </li>
+            <li>
+              <span class="font-semibold text-rose-300">اختلال GPS شهری:</span>
+              ترکیب RTK با PPK، استفاده از Visual Positioning (VPS) و استقرار GCPهای کافی در مناطق حساس.
+            </li>
+            <li>
+              <span class="font-semibold text-rose-300">از دست رفتن داده:</span>
+              بک‌آپ روزانه در سه محل (لوکال، NAS، Cloud) و تعریف سیاست نسخه‌برداری (Versioning).
+            </li>
+          </ul>
+        </div>
+        <div class="fade-up border border-slate-700 rounded-3xl bg-slate-900/80 p-4">
+          <h3 class="text-sm font-semibold text-slate-200 mb-3">ریسک‌های عملیاتی</h3>
+          <ul class="space-y-2 text-[11px] text-slate-300">
+            <li>
+              <span class="font-semibold text-amber-300">شرایط جوی:</span>
+              پیش‌بینی 20–30٪ زمان اضافه، پایش مداوم هواشناسی و تعریف برنامه انعطاف‌پذیر برای پرواز.
+            </li>
+            <li>
+              <span class="font-semibold text-amber-300">مجوزهای پروازی و محدودیت‌ها:</span>
+              هماهنگی زودهنگام با سازمان‌های ذی‌ربط، مستندسازی پروازها و استفاده از اپراتور مجوزدار.
+            </li>
+            <li>
+              <span class="font-semibold text-amber-300">خرابی تجهیزات:</span>
+              بیمه، تامین قطعات یدکی و امکان اجاره تجهیزات جایگزین در زمان کوتاه.
+            </li>
+          </ul>
+        </div>
+        <div class="fade-up border border-slate-700 rounded-3xl bg-slate-900/80 p-4">
+          <h3 class="text-sm font-semibold text-slate-200 mb-3">ریسک‌های پروژه</h3>
+          <ul class="space-y-2 text-[11px] text-slate-300">
+            <li>
+              <span class="font-semibold text-cyan-300">تغییر نیاز کارفرما:</span>
+              تعریف محدوده شفاف، فرآیند رسمی Change Request و جلسات دوره‌ای هم‌راست‌سازی.</li>
+            <li>
+              <span class="font-semibold text-cyan-300">تأخیر تأمین تجهیزات:</span>
+              سفارش زودهنگام، انتخاب تامین‌کنندگان جایگزین و امکان اجاره موقت.</li>
+            <li>
+              <span class="font-semibold text-cyan-300">وابستگی به افراد کلیدی:</span>
+              مستندسازی جامع، Cross-training در تیم و تعریف جایگزین برای نقش‌های حیاتی.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipment -->
+  <section id="equipment" class="py-16 border-t border-slate-800/80 bg-slate-950/95">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 fade-up">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold mb-2">تجهیزات و زیرساخت پیشنهادی</h2>
+          <p class="text-sm text-slate-300 max-w-xl">
+            انتخاب تجهیزات بر اساس تعادل بین دقت، پایداری، هزینه و توصیه منابع معتبر علمی انجام شده است.
+            در اینجا فقط خلاصه‌ای مدیریتی از تجهیزات کلیدی آورده شده است.
+          </p>
+        </div>
+        <div class="text-xs text-slate-400">
+          ترکیبی از پهپاد، LiDAR، GNSS، دوربین 360، ایستگاه کاری و Cloud
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 text-xs">
+        <div class="fade-up space-y-4">
+          <div class="border border-slate-700 rounded-3xl bg-slate-900/80 p-4">
+            <h3 class="text-sm font-semibold text-slate-200 mb-2">پهپاد و سنسورها</h3>
+            <ul class="list-disc pr-4 text-[11px] text-slate-300 space-y-1">
+              <li><span class="font-semibold text-cyan-300">DJI Matrice 350 RTK + Zenmuse P1:</span> ترکیب ایده‌آل برای فتوگرامتری دقیق با GSD 2–5 cm.</li>
+              <li><span class="font-semibold text-cyan-300">Zenmuse L1 (LiDAR):</span> تراکم بالا و ادغام مستقیم با پهپاد برای مدل‌سازی عمقی و پوشش مناطق سایه.</li>
+              <li><span class="font-semibold text-cyan-300">باتری و متعلقات:</span> حداقل 8 باتری TB65، شارژر هاب و کیس‌های حمل مقاوم.</li>
+            </ul>
+          </div>
+          <div class="border border-slate-700 rounded-3xl bg-slate-900/80 p-4">
+            <h3 class="text-sm font-semibold text-slate-200 mb-2">GNSS، LiDAR زمینی و 360</h3>
+            <ul class="list-disc pr-4 text-[11px] text-slate-300 space-y-1">
+              <li><span class="font-semibold text-emerald-300">Emlid Reach RS2+ (Base + Rover):</span> RTK/PPK سانتی‌متری برای GCP و کنترل کیفیت.</li>
+              <li><span class="font-semibold text-emerald-300">LiDAR زمینی (Leica BLK360 یا مشابه):</span> تمرکز روی نماهای پیچیده و فضاهای محدود.</li>
+              <li><span class="font-semibold text-emerald-300">Insta360 Pro 2:</span> تولید محتوای Street View و بررسی میدانی از پشت میز.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fade-up space-y-4">
+          <div class="border border-slate-700 rounded-3xl bg-slate-900/80 p-4">
+            <h3 class="text-sm font-semibold text-slate-200 mb-2">زیرساخت پردازش و نرم‌افزار</h3>
+            <ul class="list-disc pr-4 text-[11px] text-slate-300 space-y-1">
+              <li><span class="font-semibold text-sky-300">ایستگاه کاری قدرتمند:</span> CPU چند هسته‌ای، 128GB RAM، GPU حرفه‌ای (RTX A6000) و حافظه پرسرعت.</li>
+              <li><span class="font-semibold text-sky-300">Cloud (AWS / GCP / Azure):</span> برای پردازش‌های سنگین و میزبانی WebGIS و API.</li>
+              <li><span class="font-semibold text-sky-300">نرم‌افزارها:</span> Metashape / Pix4D، LAStools، CloudCompare، QGIS، Unity، Cesium، Global Mapper.</li>
+            </ul>
+          </div>
+          <div class="border border-slate-700 rounded-3xl bg-slate-900/80 p-4">
+            <h3 class="text-sm font-semibold text-slate-200 mb-2">چک‌لیست شروع پروژه</h3>
+            <ul class="list-disc pr-4 text-[11px] text-slate-300 space-y-1">
+              <li>پهپاد + دوربین P1 + باتری‌ها و شارژرها</li>
+              <li>GNSS Base/Rover و تجهیزات نصب (Tripod و غیره)</li>
+              <li>ایستگاه کاری یا سرور Cloud آماده با نرم‌افزارها</li>
+              <li>لایسنس فتوگرامتری، LiDAR و ابزارهای GIS</li>
+              <li>حافظه پشتیبان (هارد اکسترنال، NAS و Cloud Storage)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section id="video" class="py-16 border-t border-slate-800/80 bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 fade-up">
+      </div>
+
+      <div class="fade-up border border-slate-700 rounded-3xl bg-slate-900/80 p-4 md:p-6">
+        <div class="aspect-video rounded-2xl overflow-hidden border border-slate-800 bg-black/70 flex items-center justify-center">
+          <!--
+            *** مهم: در این iframe، فقط کافیست URL ویدیو را عوض کنید ***
+            مثال: https://www.youtube.com/embed/VIDEO_ID یا لینک سرور داخلی شما
+          -->
+<iframe
+  id="project-video"
+  class="w-full h-full"
+  src="https://www.youtube.com/embed/cNky1sempMA"
+  title="Project Demo Video"
+  frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen>
+</iframe>
+
+    </div>
+  </section>
+
+  <!-- References & Next Steps -->
+  <section id="references" class="py-16 border-t border-slate-800/80 bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid lg:grid-cols-[1.1fr,0.9fr] gap-10 items-start">
+        <div class="fade-up">
+          <h2 class="text-xl md:text-2xl font-bold mb-3">مراجع علمی و استانداردها</h2>
+          <p class="text-sm text-slate-300 mb-4">
+            طراحی پروژه بر اساس ترکیبی از مقالات علمی معتبر و استانداردهای رسمی انجام شده است تا دقت، پایداری و قابلیت
+            استناد حقوقی و مهندسی داده‌ها تضمین شود. در اینجا فقط برخی منابع کلیدی آورده شده‌اند.
+          </p>
+          <div class="border border-slate-700 rounded-3xl bg-slate-900/80 p-4 text-[11px] text-slate-300 space-y-2 max-h-72 overflow-y-auto">
+            <p><span class="font-semibold">Colomina &amp; Molina (2014):</span> مرجع اصلی فتوگرامتری پهپادی.</p>
+            <p><span class="font-semibold">Nex &amp; Remondino (2014):</span> پارامترهای پرواز، GSD و هم‌پوشانی.</p>
+            <p><span class="font-semibold">Vosselman &amp; Maas (2010), Shan &amp; Toth (2018):</span> مبانی LiDAR هوایی و زمینی.</p>
+            <p><span class="font-semibold">ASPRS (2015):</span> استاندارد دقت داده‌های ژئواسپیشال.</p>
+            <p><span class="font-semibold">Biljecki et al. (2015), Kolbe (2009):</span> کاربردها و استانداردهای مدل‌های سه‌بعدی شهری.</p>
+            <p><span class="font-semibold">OGC 3D Tiles, CityGML 3.0:</span> استانداردهای تبادل مدل‌های سه‌بعدی.</p>
+            <p><span class="font-semibold">Schmalstieg &amp; Hollerer (2016):</span> مبانی واقعیت افزوده و طراحی تجربه کاربری.</p>
+            <p><span class="font-semibold">ISO 19157 (Data Quality):</span> چارچوب ارزیابی کیفیت داده‌های مکانی.</p>
+          </div>
+        </div>
+
+        <div class="fade-up">
+          <h2 class="text-xl md:text-2xl font-bold mb-3">جمع‌بندی و مراحل بعدی</h2>
+          <div class="border border-slate-700 rounded-3xl bg-slate-900/80 p-4 text-xs mb-4">
+            <p class="font-semibold text-slate-200 mb-2">خلاصه نهایی برای تصمیم‌گیری</p>
+            <ul class="list-disc pr-4 text-[11px] text-slate-300 space-y-1">
+              <li>مدت اجرا: 9–12 ماه با ساختار فازبندی شفاف و بافر مناسب.</li>
+              <li>دقت هدف: ±15–20 cm افقی و ±20–30 cm عمودی (مطابق ASPRS).</li>
+              <li>هزینه کل: حدود 420,000 – 450,000 دلار برای 16 km².</li>
+              <li>زیرساخت آماده برای به‌روزرسانی دوره‌ای و پروژه‌های آتی (Digital Twin / شهر هوشمند).</li>
+            </ul>
+          </div>
+
+          <div class="border border-slate-700 rounded-3xl bg-slate-900/80 p-4 text-xs mb-4">
+            <p class="font-semibold text-slate-200 mb-2">مراحل پیشنهادی بعدی</p>
+            <ol class="list-decimal pr-4 text-[11px] text-slate-300 space-y-1">
+              <li>تأیید کلی محدوده، زمان‌بندی و بودجه توسط کارفرما.</li>
+              <li>اجرای فاز پایلوت در محدوده 1 km² برای تست کامل چرخه، کنترل دقت و دریافت بازخورد.</li>
+              <li>به‌روزرسانی جزئیات بر اساس خروجی پایلوت و شروع اجرای کامل محدوده 16 km².</li>
+              <li>برنامه‌ریزی قرارداد نگهداری و به‌روزرسانی سالانه برای حفظ ارزش سرمایه‌گذاری.</li>
+            </ol>
+          </div>
+
+          <div class="border border-slate-700 rounded-3xl bg-slate-900/80 p-4 text-xs">
+            <p class="font-semibold text-slate-200 mb-2">بخش امضاء و تأیید</p>
+            <div class="grid grid-cols-2 gap-3 text-[11px] text-slate-300">
+              <div class="border border-slate-700 rounded-2xl px-3 py-2">
+                <p class="font-semibold">مدیر پروژه</p>
+                <p class="text-slate-500">نام، امضاء، تاریخ</p>
+              </div>
+              <div class="border border-slate-700 rounded-2xl px-3 py-2">
+                <p class="font-semibold">کارشناس ارشد فنی</p>
+                <p class="text-slate-500">نام، امضاء، تاریخ</p>
+              </div>
+              <div class="border border-slate-700 rounded-2xl px-3 py-2">
+                <p class="font-semibold">مدیر مالی</p>
+                <p class="text-slate-500">نام، امضاء، تاریخ</p>
+              </div>
+              <div class="border border-slate-700 rounded-2xl px-3 py-2">
+                <p class="font-semibold">نماینده کارفرما</p>
+                <p class="text-slate-500">نام، امضاء، تاریخ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / CTA -->
+  <footer class="border-t border-slate-800 bg-slate-950/95">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+      <div>
+        <p>سیستم ژئواسپیشال شهری سه‌بعدی — مستند فنی نسخه 1.1</p>
+        <p class="text-slate-500">تاریخ تهیه: 12 نوامبر 2025 — آماده ارائه و مذاکره فنی با کارفرما</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#intro" class="px-3 py-1.5 rounded-xl border border-slate-700 text-slate-200 hover:border-cyan-400 hover:text-cyan-300 transition">بازگشت به ابتدا</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-up animations
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Three.js enhanced city scene
+    (function initThreeHero() {
+      const canvas = document.getElementById('hero-scene');
+      if (!canvas) return;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x020617);
+
+      const camera = new THREE.PerspectiveCamera(35, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+      camera.position.set(3, 2, 3);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      function resizeRenderer() {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight || 280;
+        if (width === 0 || height === 0) return;
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      }
+      resizeRenderer();
+      window.addEventListener('resize', resizeRenderer);
+
+      // Enhanced lighting
+      const ambient = new THREE.AmbientLight(0x88c9ff, 0.6);
+      scene.add(ambient);
+      
+      const dir1 = new THREE.DirectionalLight(0x00ffe1, 1.0);
+      dir1.position.set(5, 8, 5);
+      scene.add(dir1);
+      
+      const dir2 = new THREE.DirectionalLight(0x009dff, 0.6);
+      dir2.position.set(-5, 3, -5);
+      scene.add(dir2);
+
+      // Point lights for building highlights
+      const pointLight1 = new THREE.PointLight(0x00ff88, 0.8, 10);
+      pointLight1.position.set(2, 3, 2);
+      scene.add(pointLight1);
+
+      const pointLight2 = new THREE.PointLight(0x0088ff, 0.6, 10);
+      pointLight2.position.set(-2, 2, -2);
+      scene.add(pointLight2);
+
+      // Ground with grid pattern
+      const groundGeo = new THREE.PlaneGeometry(8, 8, 20, 20);
+      const groundMat = new THREE.MeshStandardMaterial({
+        color: 0x0a0f1c,
+        metalness: 0.3,
+        roughness: 0.7
+      });
+      const ground = new THREE.Mesh(groundGeo, groundMat);
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -0.1;
+      scene.add(ground);
+
+      // Roads
+      const roadGeo = new THREE.PlaneGeometry(0.3, 8);
+      const roadMat = new THREE.MeshStandardMaterial({
+        color: 0x333333,
+        metalness: 0.1,
+        roughness: 0.9
+      });
+      
+      const road1 = new THREE.Mesh(roadGeo, roadMat);
+      road1.rotation.x = -Math.PI / 2;
+      road1.position.set(0, -0.05, 0);
+      scene.add(road1);
+
+      const road2 = new THREE.Mesh(roadGeo, roadMat);
+      road2.rotation.x = -Math.PI / 2;
+      road2.rotation.z = Math.PI / 2;
+      road2.position.set(0, -0.05, 0);
+      scene.add(road2);
+
+      // Enhanced city with varied buildings
+      const cityGroup = new THREE.Group();
+      const gridSize = 7;
+      const spacing = 1.2;
+
+      // Building materials
+      const buildingMaterials = [
+        new THREE.MeshStandardMaterial({ 
+          color: 0x1e293b, 
+          metalness: 0.6, 
+          roughness: 0.4,
+          emissive: 0x0f172a,
+          emissiveIntensity: 0.1
+        }),
+        new THREE.MeshStandardMaterial({ 
+          color: 0x334155, 
+          metalness: 0.7, 
+          roughness: 0.3,
+          emissive: 0x1e293b,
+          emissiveIntensity: 0.15
+        }),
+        new THREE.MeshStandardMaterial({ 
+          color: 0x475569, 
+          metalness: 0.5, 
+          roughness: 0.5,
+          emissive: 0x334155,
+          emissiveIntensity: 0.08
+        })
+      ];
+
+      const accentMaterials = [
+        new THREE.MeshStandardMaterial({
+          color: 0x020617,
+          metalness: 0.9,
+          roughness: 0.2,
+          emissive: 0x38bdf8,
+          emissiveIntensity: 0.3
+        }),
+        new THREE.MeshStandardMaterial({
+          color: 0x020617,
+          metalness: 0.8,
+          roughness: 0.3,
+          emissive: 0x22c55e,
+          emissiveIntensity: 0.25
+        })
+      ];
+
+      // Create buildings with more variety
+      for (let i = 0; i < gridSize; i++) {
+        for (let j = 0; j < gridSize; j++) {
+          // Skip center for roads
+          if (i === Math.floor(gridSize/2) || j === Math.floor(gridSize/2)) continue;
+
+          const x = (i - gridSize/2) * spacing;
+          const z = (j - gridSize/2) * spacing;
+          
+          // Building dimensions with more variety
+          const width = 0.4 + Math.random() * 0.3;
+          const depth = 0.4 + Math.random() * 0.3;
+          const height = 0.5 + Math.random() * 2.0;
+          
+          const isAccent = Math.random() > 0.85;
+          const materials = isAccent ? accentMaterials : buildingMaterials;
+          const material = materials[Math.floor(Math.random() * materials.length)];
+          
+          const buildingGeo = new THREE.BoxGeometry(width, height, depth);
+          const building = new THREE.Mesh(buildingGeo, material);
+          
+          building.position.set(x, height/2, z);
+          
+          // Add windows to some buildings
+          if (Math.random() > 0.3 && height > 1.0) {
+            const windowGeo = new THREE.BoxGeometry(width * 0.8, height * 0.6, 0.05);
+            const windowMat = new THREE.MeshBasicMaterial({
+              color: 0x88ccff,
+              transparent: true,
+              opacity: 0.7
+            });
+            const windows = new THREE.Mesh(windowGeo, windowMat);
+            windows.position.y = height * 0.1;
+            building.add(windows);
+          }
+          
+          cityGroup.add(building);
+        }
+      }
+      scene.add(cityGroup);
+
+      // Central landmark building
+      const landmarkGeo = new THREE.CylinderGeometry(0.3, 0.5, 3, 8);
+      const landmarkMat = new THREE.MeshStandardMaterial({
+        color: 0xdc2626,
+        metalness: 0.8,
+        roughness: 0.2,
+        emissive: 0xdc2626,
+        emissiveIntensity: 0.2
+      });
+      const landmark = new THREE.Mesh(landmarkGeo, landmarkMat);
+      landmark.position.set(0, 1.5, 0);
+      scene.add(landmark);
+
+      // Data visualization rings
+      const ringGeo = new THREE.TorusGeometry(4, 0.03, 8, 60);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.4
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 1;
+      scene.add(ring);
+
+      // Data points floating around
+      const dataPoints = new THREE.Group();
+      const pointCount = 20;
+      for (let i = 0; i < pointCount; i++) {
+        const pointGeo = new THREE.SphereGeometry(0.05, 6, 6);
+        const pointMat = new THREE.MeshBasicMaterial({
+          color: Math.random() > 0.5 ? 0x00ff88 : 0x0088ff,
+          transparent: true,
+          opacity: 0.8
+        });
+        const point = new THREE.Mesh(pointGeo, pointMat);
+        
+        const angle = (i / pointCount) * Math.PI * 2;
+        const radius = 3 + Math.random() * 1;
+        point.position.set(
+          Math.cos(angle) * radius,
+          1 + Math.random() * 2,
+          Math.sin(angle) * radius
+        );
+        
+        dataPoints.add(point);
+      }
+      scene.add(dataPoints);
+
+      // Animation
+      let lastTime = 0;
+      function animate(time) {
+        const t = time * 0.001;
+        const dt = t - lastTime;
+        lastTime = t;
+
+        // Smooth camera orbit
+        const radius = 6;
+        const orbitSpeed = 0.08;
+        const angle = t * orbitSpeed;
+        camera.position.x = Math.cos(angle) * radius;
+        camera.position.z = Math.sin(angle) * radius;
+        camera.position.y = 2.5 + Math.sin(t * 0.2) * 0.5;
+        camera.lookAt(0, 1, 0);
+
+        // Subtle animations
+        cityGroup.rotation.y += 0.01 * dt;
+        ring.rotation.y -= 0.03 * dt;
+        dataPoints.rotation.y += 0.02 * dt;
+        
+        // Pulsing lights
+        pointLight1.intensity = 0.8 + Math.sin(t * 2) * 0.2;
+        pointLight2.intensity = 0.6 + Math.cos(t * 1.5) * 0.2;
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
